@@ -1,30 +1,35 @@
-### Nutec Event Registration System
+# Nutec Event Registration
 
-This repository contains a simple web application for managing registrations for Nutec'24 events. It consists of two main pages:
+A small PHP and MySQL web app for registering students for Nutec events and searching the records.
 
-1. **Registration Event Page**
-   - Allows users to register for events by filling out a form.
-   - Data entered here is stored in a MySQL database table named `registrations`.
+## Pages
+| File | What it does |
+|---|---|
+| `registration.php` | Form for roll number, name, email, department and event. Saves the entry and shows a thank-you message. |
+| `record.php` | Searches registrations by roll number, event name or department and lists the matches in a table. |
 
-2. **Registration Record Page**
-   - Provides a search interface to retrieve registration records.
-   - Users can search by Roll No, Event Name, or Department and view corresponding registration details.
+**Departments:** Computer Science, Software Engineering, Electrical Engineering
+**Events:** Speed Programming, SE Quiz, CS Quiz
 
-#### Files Included:
-- `register_event.php`: Handles event registration form submission and database insertion.
-- `view_records.php`: Manages the search functionality and displays registration records.
-- `README.md` (this file): Provides an overview of the project and its functionalities.
+## Setup
+1. Create the database and table:
+```sql
+CREATE DATABASE nutec;
+USE nutec;
+CREATE TABLE registration (
+    RollNo     VARCHAR(20),
+    Name       VARCHAR(100),
+    Email      VARCHAR(100),
+    Department VARCHAR(50),
+    Event      VARCHAR(50)
+);
+```
+Column types are a suggestion; the repository does not include a schema file.
 
-#### Technologies Used:
-- PHP for server-side scripting.
-- HTML and CSS for frontend development.
-- MySQL for database management.
+2. The pages connect to `localhost` as `root` with an empty password. Change the values in both PHP files if your setup differs.
+3. Serve the folder with PHP (XAMPP, or `php -S localhost:8000`) and open `registration.php`.
 
-#### How to Use:
-1. Set up a MySQL database named `nutec`.
-2. Create a table named `registrations` with appropriate columns.
-3. Host the PHP files (`register_event.php` and `view_records.php`) on a server with PHP support.
-4. Access `register_event.php` to register for events and `view_records.php` to search for registration records.
+The "back" link on the thank-you page points to `/lab-task-09/registration.php`, so place the files in a `lab-task-09` folder for it to work.
 
-Feel free to contribute to improve this project!
-
+## Limitations
+This is a lab exercise and is not safe to deploy publicly: the search column name is inserted directly into the SQL query, submitted values are echoed without escaping, and there is no input validation or authentication.
